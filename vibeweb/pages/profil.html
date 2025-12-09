@@ -1,0 +1,77 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="profil.css">
+     <!-- Inclure Supabase -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <title>Nakemi - Connexion</title>
+</head>
+<body>
+
+    <nav class="vertical-navbar">
+        <div class="name">
+            Vibe<span>Code</span>
+        </div>
+        <div class="links">
+            <a href="#" class="link active">Accueil</a>
+            <a href="#" class="link">notification</a>
+            <a href="#" class="link">ami</a>
+            <a href="#" class="link">message</a>
+            <a href="profil.html" class="link">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+    </nav>
+    <nav class="nav">
+        <h1>
+            Mon Compte
+        </h1>
+        <button id="button">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+    </nav>
+    <div class="alldata">
+        <div class="rowdata">
+            <div>
+                <span>
+                    Eamil
+                </span>
+                <span>
+                    kenedy@gmail.com
+                </span>
+            </div>
+            <i class="fa-solid fa-angle-right"></i>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://culoqsgixpmrdxsakrlw.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1bG9xc2dpeHBtcmR4c2Frcmx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4NDc4NDMsImV4cCI6MjA4MDQyMzg0M30.TJLeOohb_tzjnXqXA-PrvfqwbnVj609Rfnq6c9FIqzg';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        let btn = document.getElementById("button");
+
+        async function logout() {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    console.log('Erreur:', error.message);
+  } else {
+    console.log('Déconnexion réussie !');
+    window.location.href = '../index.html';
+  }
+}
+
+       
+        btn.addEventListener("click", async function() {
+           await logout();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="style/style.css">
+    <title>Nakemi - Connexion</title>
+    <!-- Inclure Supabase -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Section Connexion -->
+    <section id="login-section">
+        <h1>Connexion</h1> 
+        <div class="input-box">
+            <input type="email" id="login-email" placeholder="Email" required>
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="input-box">
+            <input type="password" id="login-password" placeholder="Mot de passe" required>
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        <div class="remember-forgot">
+            <label><input type="checkbox" id="remember">Se souvenir de moi</label>
+            <a href="#" id="forgot-password">Mot de passe oublié?</a> 
+        </div>
+        <button class="login-btn" onclick="login()">Se connecter</button>
+        <div class="register-link">
+            <p>Pas de compte? <a href="#" onclick="showRegister()">S'inscrire</a></p>
+        </div>
+    </section>
+
+    <!-- Section Inscription (cachée) -->
+    <section id="register-section" style="display: none;">
+        <h1>Inscription</h1> 
+        <div class="input-box">
+            <input type="email" id="register-email" placeholder="Email" required>
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="input-box">
+            <input type="password" id="register-password" placeholder="Mot de passe (min. 6 caractères)" required>
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        <div class="input-box">
+            <input type="password" id="register-confirm" placeholder="Confirmer le mot de passe" required>
+            <i class="fa-solid fa-lock"></i>
+        </div>
+        <div class="remember-forgot">
+            <label><input type="checkbox" id="terms">J'accepte les conditions</label>
+        </div>
+        <button class="login-btn" onclick="register()">S'inscrire</button>
+        <div class="register-link">
+            <p>Déjà un compte? <a href="#" onclick="showLogin()">Se connecter</a></p>
+        </div>
+    </section>
+
+    <!-- Messages d'erreur/succès -->
+    <div id="message" style="display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); 
+        padding: 15px 25px; border-radius: 10px; color: white; font-weight: bold; z-index: 1000;">
+    </div>
+
+    <script>
+        // Configuration Supabase
+        const SUPABASE_URL = 'https://culoqsgixpmrdxsakrlw.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1bG9xc2dpeHBtcmR4c2Frcmx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4NDc4NDMsImV4cCI6MjA4MDQyMzg0M30.TJLeOohb_tzjnXqXA-PrvfqwbnVj609Rfnq6c9FIqzg';
+        
+        // Initialiser Supabase
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        
+        // Afficher un message
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.style.display = 'block';
+            
+            if (type === 'success') {
+                messageDiv.style.backgroundColor = '#2ed573';
+                messageDiv.style.border = '2px solid #2ed573';
+            } else {
+                messageDiv.style.backgroundColor = '#ff4757';
+                messageDiv.style.border = '2px solid #ff4757';
+            }
+            
+            // Cacher après 3 secondes
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Afficher la section inscription
+        function showRegister() {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('register-section').style.display = 'block';
+        }
+        
+        // Afficher la section connexion
+        function showLogin() {
+            document.getElementById('register-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'block';
+        }
+        
+        // Fonction d'inscription
+        async function register() {
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            
+            // Validation
+            if (password !== confirm) {
+                showMessage('Les mots de passe ne correspondent pas', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('Le mot de passe doit faire au moins 6 caractères', 'error');
+                return;
+            }
+            
+            // Inscription avec Supabase
+            const { data, error } = await supabase.auth.signUp({
+                email: email,
+                password: password
+            });
+            
+            if (error) {
+                showMessage('Erreur: ' + error.message, 'error');
+            } else {
+                showMessage('Compte créé avec succès ! Vous pouvez vous connecter.', 'success');
+                // Réinitialiser les champs
+                document.getElementById('register-email').value = '';
+                document.getElementById('register-password').value = '';
+                document.getElementById('register-confirm').value = '';
+                // Retour à la connexion
+                showLogin();
+            }
+        }
+        
+        // Fonction de connexion
+        async function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Connexion avec Supabase
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+            
+            if (error) {
+                showMessage('Erreur: ' + error.message, 'error');
+            } else {
+                showMessage('Connexion réussie ! Redirection...', 'success');
+                // Rediriger vers la page admin après 1 seconde
+                  window.location.href = "pages/home.html"
+            }
+        }
+        
+        // Vérifier si l'utilisateur est déjà connecté
+        async function checkAuth() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (user) {
+                // Si déjà connecté, rediriger vers admin
+                window.location.href = 'pages/home.html';
+            }
+        }
+        
+        // Vérifier au chargement de la page
+        checkAuth();
+    </script>
+</body>
+</html>
