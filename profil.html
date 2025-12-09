@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Verticale Rétrécissable</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="profil-menu.css">
+</head>
+<body>
+    <!-- Navbar verticale rétrécissable -->
+    <nav class="collapsible-nav" id="navbar">
+        <!-- Bouton toggle -->
+        <button class="nav-toggle" id="toggleBtn">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <!-- Logo -->
+        <div class="nav-logo">
+            <i class="fas fa-film"></i>
+            <span>SLLAY</span>
+        </div>
+
+        <!-- Menu -->
+        <div class="nav-menu">
+            <a href="#" class="nav-item active" data-tooltip="Accueil">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            
+            <a href="#" class="nav-item active" data-tooltip="profil">
+              <i class="fa-solid fa-user"></i>
+                <span>profil</span>
+            </a>
+
+            <a href="#" class="nav-item" data-tooltip="Films">
+                <i class="fas fa-film"></i>
+                <span>cinéma</span>
+                <span class="item-badge">12</span>
+            </a>
+            
+            <a href="#" class="nav-item" data-tooltip="Communauté">
+                <i class="fas fa-users"></i>
+                <span>Communauté</span>
+                <span class="item-badge">5</span>
+            </a>
+            
+            <a href="#" class="nav-item" data-tooltip="Messages">
+                <i class="fas fa-comments"></i>
+                <span>Messages</span>
+                <span class="item-badge">3</span>
+            </a>
+            
+            <a href="#" class="nav-item" data-tooltip="Calendrier">
+                <i class="fas fa-calendar"></i>
+                <span>évenements</span>
+            </a>
+            
+            <a href="#" class="nav-item" data-tooltip="Paramètres">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+            
+            <a href="#" class="nav-item" data-tooltip="Aide">
+                <i class="fas fa-question-circle"></i>
+                <span>Aide</span>
+            </a>
+        </div>
+
+        <!-- Footer utilisateur -->
+        <div class="nav-footer">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="user-info">
+                <div class="user-name">kenedy</div>
+                <div class="user-status">En ligne</div>
+            </div>
+            <a href="#" class="nav-item" style="padding: 0; color: #667eea;">
+                <i class="fas fa-sign-out-alt"></i>
+
+                <script>
+        const SUPABASE_URL = 'https://culoqsgixpmrdxsakrlw.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1bG9xc2dpeHBtcmR4c2Frcmx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4NDc4NDMsImV4cCI6MjA4MDQyMzg0M30.TJLeOohb_tzjnXqXA-PrvfqwbnVj609Rfnq6c9FIqzg';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        let btn = document.getElementById("nav-item");
+
+        async function logout() {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    console.log('Erreur:', error.message);
+  } else {
+    console.log('Déconnexion réussie !');
+    window.location.href = '../index.html';
+  }
+}
+
+       
+        btn.addEventListener("click", async function() {
+           await logout();
+        });
+
+       
+        btn.addEventListener("click", async function() {
+           await logout();
+        });
+    </script>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <h1>🎬 Bienvenue sur CineSync</h1>
+        <p>Votre plateforme sociale de cinéma préférée. Découvrez, partagez et regardez des films avec vos amis.</p>
+        <p>Cliquez sur le bouton en haut de la navbar pour la réduire/étendre.</p>
+    </main>
+
+    <script>
+        // Gestion du toggle de la navbar
+        const navbar = document.getElementById('navbar');
+        const toggleBtn = document.getElementById('toggleBtn');
+        
+        toggleBtn.addEventListener('click', function() {
+            navbar.classList.toggle('collapsed');
+            
+            // Changer l'icône
+            const icon = this.querySelector('i');
+            if (navbar.classList.contains('collapsed')) {
+                icon.className = 'fas fa-chevron-right';
+            } else {
+                icon.className = 'fas fa-chevron-left';
+            }
+        });
+
+        // Simulation de changement de page
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    
+                    // Retirer active de tous
+                    document.querySelectorAll('.nav-item.active').forEach(el => {
+                        el.classList.remove('active');
+                    });
+                    
+                    // Ajouter active à celui cliqué
+                    this.classList.add('active');
+                    
+                    // Mettre à jour le contenu principal
+                    const pageTitle = this.querySelector('span').textContent;
+                    document.querySelector('.main-content h1').textContent = `Page: ${pageTitle}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
